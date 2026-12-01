@@ -1,4 +1,4 @@
-=== Tiny Cookie Consent ===
+=== Lightweight Cookie Consent ===
 Contributors: jakubkasparek
 Tags: cookie consent, consent mode, gdpr, cookie banner, cookies
 Requires at least: 6.0
@@ -8,11 +8,11 @@ Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A small cookie consent bar with Google Consent Mode v2, Meta Pixel consent and WP Consent API. No external requests, safe with page caching.
+A lightweight cookie consent bar with Google Consent Mode v2, Meta Pixel consent and WP Consent API. No external requests, safe with page caching.
 
 == Description ==
 
-Tiny Cookie Consent shows a cookie bar to every visitor who has not chosen yet and keeps analytics and marketing tools switched off until the visitor agrees. It is one small inline script and one small inline style: no external requests, no library, no database writes on the front end.
+Lightweight Cookie Consent shows a cookie bar to every visitor who has not chosen yet and keeps analytics and marketing tools switched off until the visitor agrees. It is one small inline script and one small inline style: no external requests, no library, no database writes on the front end.
 
 The visitor's choice is read in the browser, never in PHP, so the HTML is the same for everyone and the plugin is safe with any page cache.
 
@@ -72,7 +72,7 @@ Plugins that delay JavaScript until the first interaction also delay the bar. Ex
 == Changelog ==
 
 = 1.1.0 =
-* Renamed to Tiny Cookie Consent.
+* Renamed to Lightweight Cookie Consent.
 * Scripts and styles are printed with the WordPress script and style API.
 
 = 1.0.2 =

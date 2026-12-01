@@ -42,5 +42,5 @@ jobs:
         env:
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
-          SLUG: tiny-cookie-consent
+          SLUG: lightweight-cookie-consent
           VERSION: ${{ steps.ver.outputs.version }}

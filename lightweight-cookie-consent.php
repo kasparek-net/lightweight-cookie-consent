@@ -1,12 +1,12 @@
 <?php
 /**
- * Plugin Name: Tiny Cookie Consent
+ * Plugin Name: Lightweight Cookie Consent
  * Description: Lightweight cookie consent bar with Google Consent Mode v2, Meta Pixel consent and WP Consent API support. No external requests, works with page caching.
  * Version: 1.1.0
  * Author: Jakub Kašpárek
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain: tiny-cookie-consent
+ * Text Domain: lightweight-cookie-consent
  * Domain Path: /languages
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -24,9 +24,9 @@ add_action( 'init', 'leancc_load_translation', 0 );
 add_action( 'change_locale', 'leancc_load_translation' );
 function leancc_load_translation( $locale = '' ) {
 	$locale = $locale ? $locale : determine_locale();
-	$mofile = __DIR__ . '/languages/tiny-cookie-consent-' . $locale . '.mo';
+	$mofile = __DIR__ . '/languages/lightweight-cookie-consent-' . $locale . '.mo';
 	if ( is_readable( $mofile ) ) {
-		load_textdomain( 'tiny-cookie-consent', $mofile, $locale );
+		load_textdomain( 'lightweight-cookie-consent', $mofile, $locale );
 	}
 }
 
@@ -36,17 +36,17 @@ add_filter( 'wp_consent_api_registered_' . plugin_basename( __FILE__ ), '__retur
 function leancc_defaults() {
 	$privacy = (int) get_option( 'wp_page_for_privacy_policy' );
 	return array(
-		'title'          => __( 'We use cookies', 'tiny-cookie-consent' ),
-		'text'           => __( 'We always use the cookies necessary for the site to work. With your consent we also use analytics and marketing cookies (Google, Meta) to improve the site and show relevant ads.', 'tiny-cookie-consent' ),
+		'title'          => __( 'We use cookies', 'lightweight-cookie-consent' ),
+		'text'           => __( 'We always use the cookies necessary for the site to work. With your consent we also use analytics and marketing cookies (Google, Meta) to improve the site and show relevant ads.', 'lightweight-cookie-consent' ),
 		'policy_page'    => $privacy && 'publish' === get_post_status( $privacy ) ? $privacy : 0,
-		'policy_label'   => __( 'Privacy policy', 'tiny-cookie-consent' ),
-		'accept'         => __( 'Accept all', 'tiny-cookie-consent' ),
-		'reject'         => __( 'Reject', 'tiny-cookie-consent' ),
-		'settings'       => __( 'Settings', 'tiny-cookie-consent' ),
-		'save'           => __( 'Save my choice', 'tiny-cookie-consent' ),
-		'necessary_desc' => __( 'Cart, login and security. Always on.', 'tiny-cookie-consent' ),
-		'analytics_desc' => __( 'Google Analytics – anonymous statistics on how the site is used.', 'tiny-cookie-consent' ),
-		'marketing_desc' => __( 'Meta Pixel, Google Ads – measuring campaigns and relevant ads.', 'tiny-cookie-consent' ),
+		'policy_label'   => __( 'Privacy policy', 'lightweight-cookie-consent' ),
+		'accept'         => __( 'Accept all', 'lightweight-cookie-consent' ),
+		'reject'         => __( 'Reject', 'lightweight-cookie-consent' ),
+		'settings'       => __( 'Settings', 'lightweight-cookie-consent' ),
+		'save'           => __( 'Save my choice', 'lightweight-cookie-consent' ),
+		'necessary_desc' => __( 'Cart, login and security. Always on.', 'lightweight-cookie-consent' ),
+		'analytics_desc' => __( 'Google Analytics – anonymous statistics on how the site is used.', 'lightweight-cookie-consent' ),
+		'marketing_desc' => __( 'Meta Pixel, Google Ads – measuring campaigns and relevant ads.', 'lightweight-cookie-consent' ),
 		'color'          => '#1a1a1a',
 		'color_text'     => '#ffffff',
 		'days'           => 180,
@@ -133,9 +133,9 @@ CSS;
 		<?php endif; ?>
 	</p>
 	<div class="leancc__cats" id="leancc-cats" hidden>
-		<label class="leancc__cat"><input type="checkbox" checked disabled><span><b><?php esc_html_e( 'Necessary', 'tiny-cookie-consent' ); ?></b><?php echo esc_html( $s['necessary_desc'] ); ?></span></label>
-		<label class="leancc__cat"><input type="checkbox" id="leancc-analytics"><span><b><?php esc_html_e( 'Analytics', 'tiny-cookie-consent' ); ?></b><?php echo esc_html( $s['analytics_desc'] ); ?></span></label>
-		<label class="leancc__cat"><input type="checkbox" id="leancc-marketing"><span><b><?php esc_html_e( 'Marketing', 'tiny-cookie-consent' ); ?></b><?php echo esc_html( $s['marketing_desc'] ); ?></span></label>
+		<label class="leancc__cat"><input type="checkbox" checked disabled><span><b><?php esc_html_e( 'Necessary', 'lightweight-cookie-consent' ); ?></b><?php echo esc_html( $s['necessary_desc'] ); ?></span></label>
+		<label class="leancc__cat"><input type="checkbox" id="leancc-analytics"><span><b><?php esc_html_e( 'Analytics', 'lightweight-cookie-consent' ); ?></b><?php echo esc_html( $s['analytics_desc'] ); ?></span></label>
+		<label class="leancc__cat"><input type="checkbox" id="leancc-marketing"><span><b><?php esc_html_e( 'Marketing', 'lightweight-cookie-consent' ); ?></b><?php echo esc_html( $s['marketing_desc'] ); ?></span></label>
 	</div>
 	<div class="leancc__actions">
 		<button type="button" class="leancc__btn" id="leancc-accept"><?php echo esc_html( $s['accept'] ); ?></button>
@@ -146,7 +146,7 @@ CSS;
 </div>
 	<?php if ( $s['reopen'] ) : ?>
 <?php // Icon: Lucide "cookie" (ISC License). ?>
-<button type="button" id="leancc-fab" class="leancc-fab" data-leancc-open aria-label="<?php esc_attr_e( 'Cookie settings', 'tiny-cookie-consent' ); ?>" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 17h.01m.486-15c.324-.016.558.292.529.615a4 4 0 0 0 4.235 4.368a.713.713 0 0 1 .758.757a4 4 0 0 0 4.366 4.237c.323-.03.63.204.614.527a10 10 0 0 1-2.915 6.566A1 1 0 1 1 4.93 4.918A10 10 0 0 1 11.496 2M12 12h.01M16 16h.01M16 3h.01M21 4h.01M21 8h.01M7 14h.01M9 8h.01"/></svg></button>
+<button type="button" id="leancc-fab" class="leancc-fab" data-leancc-open aria-label="<?php esc_attr_e( 'Cookie settings', 'lightweight-cookie-consent' ); ?>" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 17h.01m.486-15c.324-.016.558.292.529.615a4 4 0 0 0 4.235 4.368a.713.713 0 0 1 .758.757a4 4 0 0 0 4.366 4.237c.323-.03.63.204.614.527a10 10 0 0 1-2.915 6.566A1 1 0 1 1 4.93 4.918A10 10 0 0 1 11.496 2M12 12h.01M16 16h.01M16 3h.01M21 4h.01M21 8h.01M7 14h.01M9 8h.01"/></svg></button>
 	<?php endif; ?>
 	<?php
 	$js = <<<'JS'
@@ -211,7 +211,7 @@ JS;
 }
 
 add_action( 'admin_menu', function () {
-	add_options_page( __( 'Cookie consent', 'tiny-cookie-consent' ), __( 'Cookie consent', 'tiny-cookie-consent' ), 'manage_options', 'tiny-cookie-consent', 'leancc_settings_page' );
+	add_options_page( __( 'Cookie consent', 'lightweight-cookie-consent' ), __( 'Cookie consent', 'lightweight-cookie-consent' ), 'manage_options', 'lightweight-cookie-consent', 'leancc_settings_page' );
 } );
 
 add_action( 'admin_init', function () {
@@ -219,7 +219,7 @@ add_action( 'admin_init', function () {
 } );
 
 add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), function ( $links ) {
-	array_unshift( $links, '<a href="' . esc_url( admin_url( 'options-general.php?page=tiny-cookie-consent' ) ) . '">' . esc_html__( 'Settings', 'tiny-cookie-consent' ) . '</a>' );
+	array_unshift( $links, '<a href="' . esc_url( admin_url( 'options-general.php?page=lightweight-cookie-consent' ) ) . '">' . esc_html__( 'Settings', 'lightweight-cookie-consent' ) . '</a>' );
 	return $links;
 } );
 
@@ -244,60 +244,60 @@ function leancc_settings_page() {
 	$s = leancc_settings();
 	?>
 	<div class="wrap">
-		<h1><?php esc_html_e( 'Cookie consent', 'tiny-cookie-consent' ); ?></h1>
+		<h1><?php esc_html_e( 'Cookie consent', 'lightweight-cookie-consent' ); ?></h1>
 		<p>
-			<?php esc_html_e( 'The bar is shown to every visitor who has not chosen yet. Analytics and marketing tools stay off until the visitor agrees.', 'tiny-cookie-consent' ); ?>
-			<a href="<?php echo esc_url( home_url( '/?leancc_preview=1' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Show the bar on the site', 'tiny-cookie-consent' ); ?></a>
+			<?php esc_html_e( 'The bar is shown to every visitor who has not chosen yet. Analytics and marketing tools stay off until the visitor agrees.', 'lightweight-cookie-consent' ); ?>
+			<a href="<?php echo esc_url( home_url( '/?leancc_preview=1' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Show the bar on the site', 'lightweight-cookie-consent' ); ?></a>
 		</p>
 		<form method="post" action="options.php">
 			<?php settings_fields( 'leancc' ); ?>
-			<h2><?php esc_html_e( 'Texts', 'tiny-cookie-consent' ); ?></h2>
+			<h2><?php esc_html_e( 'Texts', 'lightweight-cookie-consent' ); ?></h2>
 			<table class="form-table" role="presentation">
 				<?php
-				leancc_field( 'title', __( 'Heading', 'tiny-cookie-consent' ), $s );
-				leancc_field( 'text', __( 'Text', 'tiny-cookie-consent' ), $s, 'textarea' );
+				leancc_field( 'title', __( 'Heading', 'lightweight-cookie-consent' ), $s );
+				leancc_field( 'text', __( 'Text', 'lightweight-cookie-consent' ), $s, 'textarea' );
 				?>
-				<tr><th scope="row"><label for="leancc_policy_page"><?php esc_html_e( 'Privacy policy page', 'tiny-cookie-consent' ); ?></label></th><td>
+				<tr><th scope="row"><label for="leancc_policy_page"><?php esc_html_e( 'Privacy policy page', 'lightweight-cookie-consent' ); ?></label></th><td>
 					<?php
 					wp_dropdown_pages( array(
 						'name'              => 'leancc_settings[policy_page]',
 						'id'                => 'leancc_policy_page',
 						'selected'          => (int) $s['policy_page'],
-						'show_option_none'  => esc_html__( '— no link —', 'tiny-cookie-consent' ),
+						'show_option_none'  => esc_html__( '— no link —', 'lightweight-cookie-consent' ),
 						'option_none_value' => 0,
 					) );
 					?>
-					<p class="description"><?php esc_html_e( 'A link to this page is added after the text.', 'tiny-cookie-consent' ); ?></p>
+					<p class="description"><?php esc_html_e( 'A link to this page is added after the text.', 'lightweight-cookie-consent' ); ?></p>
 				</td></tr>
 				<?php
-				leancc_field( 'policy_label', __( 'Link text', 'tiny-cookie-consent' ), $s );
-				leancc_field( 'accept', __( 'Button: accept', 'tiny-cookie-consent' ), $s );
-				leancc_field( 'reject', __( 'Button: reject', 'tiny-cookie-consent' ), $s );
-				leancc_field( 'settings', __( 'Button: settings', 'tiny-cookie-consent' ), $s );
-				leancc_field( 'save', __( 'Button: save choice', 'tiny-cookie-consent' ), $s );
-				leancc_field( 'necessary_desc', __( 'Necessary cookies', 'tiny-cookie-consent' ), $s );
-				leancc_field( 'analytics_desc', __( 'Analytics cookies', 'tiny-cookie-consent' ), $s );
-				leancc_field( 'marketing_desc', __( 'Marketing cookies', 'tiny-cookie-consent' ), $s );
+				leancc_field( 'policy_label', __( 'Link text', 'lightweight-cookie-consent' ), $s );
+				leancc_field( 'accept', __( 'Button: accept', 'lightweight-cookie-consent' ), $s );
+				leancc_field( 'reject', __( 'Button: reject', 'lightweight-cookie-consent' ), $s );
+				leancc_field( 'settings', __( 'Button: settings', 'lightweight-cookie-consent' ), $s );
+				leancc_field( 'save', __( 'Button: save choice', 'lightweight-cookie-consent' ), $s );
+				leancc_field( 'necessary_desc', __( 'Necessary cookies', 'lightweight-cookie-consent' ), $s );
+				leancc_field( 'analytics_desc', __( 'Analytics cookies', 'lightweight-cookie-consent' ), $s );
+				leancc_field( 'marketing_desc', __( 'Marketing cookies', 'lightweight-cookie-consent' ), $s );
 				?>
 			</table>
-			<h2><?php esc_html_e( 'Appearance and behaviour', 'tiny-cookie-consent' ); ?></h2>
+			<h2><?php esc_html_e( 'Appearance and behaviour', 'lightweight-cookie-consent' ); ?></h2>
 			<table class="form-table" role="presentation">
 				<?php
-				leancc_field( 'color', __( 'Button colour', 'tiny-cookie-consent' ), $s, 'color' );
-				leancc_field( 'color_text', __( 'Button text colour', 'tiny-cookie-consent' ), $s, 'color' );
-				leancc_field( 'days', __( 'Ask again after (days)', 'tiny-cookie-consent' ), $s, 'number', __( 'How long the visitor’s choice is remembered.', 'tiny-cookie-consent' ) );
+				leancc_field( 'color', __( 'Button colour', 'lightweight-cookie-consent' ), $s, 'color' );
+				leancc_field( 'color_text', __( 'Button text colour', 'lightweight-cookie-consent' ), $s, 'color' );
+				leancc_field( 'days', __( 'Ask again after (days)', 'lightweight-cookie-consent' ), $s, 'number', __( 'How long the visitor’s choice is remembered.', 'lightweight-cookie-consent' ) );
 				?>
-				<tr><th scope="row"><?php esc_html_e( 'Cookie button', 'tiny-cookie-consent' ); ?></th><td>
+				<tr><th scope="row"><?php esc_html_e( 'Cookie button', 'lightweight-cookie-consent' ); ?></th><td>
 					<input type="hidden" name="leancc_settings[reopen]" value="0">
-					<label><input type="checkbox" name="leancc_settings[reopen]" value="1" <?php checked( $s['reopen'] ); ?>> <?php esc_html_e( 'Show a small round button in the bottom left corner so visitors can change their choice', 'tiny-cookie-consent' ); ?></label>
-					<p class="description"><?php esc_html_e( 'Any link pointing to #cookie-settings (e.g. in the footer menu) opens the settings as well.', 'tiny-cookie-consent' ); ?></p>
+					<label><input type="checkbox" name="leancc_settings[reopen]" value="1" <?php checked( $s['reopen'] ); ?>> <?php esc_html_e( 'Show a small round button in the bottom left corner so visitors can change their choice', 'lightweight-cookie-consent' ); ?></label>
+					<p class="description"><?php esc_html_e( 'Any link pointing to #cookie-settings (e.g. in the footer menu) opens the settings as well.', 'lightweight-cookie-consent' ); ?></p>
 				</td></tr>
 			</table>
 			<?php submit_button(); ?>
 		</form>
 		<details>
-			<summary><?php esc_html_e( 'For developers', 'tiny-cookie-consent' ); ?></summary>
-			<p><?php esc_html_e( 'Google Consent Mode v2 (gtag and Google Tag Manager), Meta Pixel and the WP Consent API are handled automatically. The current choice is in window.leanccConsent, every change fires the “leancc:consent” DOM event and the “leancc_consent_update” dataLayer event. Other scripts can be held back like this:', 'tiny-cookie-consent' ); ?></p>
+			<summary><?php esc_html_e( 'For developers', 'lightweight-cookie-consent' ); ?></summary>
+			<p><?php esc_html_e( 'Google Consent Mode v2 (gtag and Google Tag Manager), Meta Pixel and the WP Consent API are handled automatically. The current choice is in window.leanccConsent, every change fires the “leancc:consent” DOM event and the “leancc_consent_update” dataLayer event. Other scripts can be held back like this:', 'lightweight-cookie-consent' ); ?></p>
 			<p><code>&lt;script type="text/plain" data-consent="marketing"&gt;…&lt;/script&gt;</code></p>
 		</details>
 	</div>

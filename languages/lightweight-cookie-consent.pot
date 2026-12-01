@@ -2,195 +2,195 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Tiny Cookie Consent 1.1.0\n"
+"Project-Id-Version: Lightweight Cookie Consent 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/lean-cookie-consent\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-01T18:21:45+00:00\n"
+"POT-Creation-Date: 2026-12-01T18:45:44+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
-"X-Domain: tiny-cookie-consent\n"
+"X-Domain: lightweight-cookie-consent\n"
 
 #. Plugin Name of the plugin
-#: tiny-cookie-consent.php
-msgid "Tiny Cookie Consent"
+#: lightweight-cookie-consent.php
+msgid "Lightweight Cookie Consent"
 msgstr ""
 
 #. Description of the plugin
-#: tiny-cookie-consent.php
+#: lightweight-cookie-consent.php
 msgid "Lightweight cookie consent bar with Google Consent Mode v2, Meta Pixel consent and WP Consent API support. No external requests, works with page caching."
 msgstr ""
 
 #. Author of the plugin
-#: tiny-cookie-consent.php
+#: lightweight-cookie-consent.php
 msgid "Jakub Kašpárek"
 msgstr ""
 
-#: tiny-cookie-consent.php:39
+#: lightweight-cookie-consent.php:39
 msgid "We use cookies"
 msgstr ""
 
-#: tiny-cookie-consent.php:40
+#: lightweight-cookie-consent.php:40
 msgid "We always use the cookies necessary for the site to work. With your consent we also use analytics and marketing cookies (Google, Meta) to improve the site and show relevant ads."
 msgstr ""
 
-#: tiny-cookie-consent.php:42
+#: lightweight-cookie-consent.php:42
 msgid "Privacy policy"
 msgstr ""
 
-#: tiny-cookie-consent.php:43
+#: lightweight-cookie-consent.php:43
 msgid "Accept all"
 msgstr ""
 
-#: tiny-cookie-consent.php:44
+#: lightweight-cookie-consent.php:44
 msgid "Reject"
 msgstr ""
 
-#: tiny-cookie-consent.php:45
-#: tiny-cookie-consent.php:222
+#: lightweight-cookie-consent.php:45
+#: lightweight-cookie-consent.php:222
 msgid "Settings"
 msgstr ""
 
-#: tiny-cookie-consent.php:46
+#: lightweight-cookie-consent.php:46
 msgid "Save my choice"
 msgstr ""
 
-#: tiny-cookie-consent.php:47
+#: lightweight-cookie-consent.php:47
 msgid "Cart, login and security. Always on."
 msgstr ""
 
-#: tiny-cookie-consent.php:48
+#: lightweight-cookie-consent.php:48
 msgid "Google Analytics – anonymous statistics on how the site is used."
 msgstr ""
 
-#: tiny-cookie-consent.php:49
+#: lightweight-cookie-consent.php:49
 msgid "Meta Pixel, Google Ads – measuring campaigns and relevant ads."
 msgstr ""
 
-#: tiny-cookie-consent.php:136
+#: lightweight-cookie-consent.php:136
 msgid "Necessary"
 msgstr ""
 
-#: tiny-cookie-consent.php:137
+#: lightweight-cookie-consent.php:137
 msgid "Analytics"
 msgstr ""
 
-#: tiny-cookie-consent.php:138
+#: lightweight-cookie-consent.php:138
 msgid "Marketing"
 msgstr ""
 
-#: tiny-cookie-consent.php:149
+#: lightweight-cookie-consent.php:149
 msgid "Cookie settings"
 msgstr ""
 
-#: tiny-cookie-consent.php:214
-#: tiny-cookie-consent.php:247
+#: lightweight-cookie-consent.php:214
+#: lightweight-cookie-consent.php:247
 msgid "Cookie consent"
 msgstr ""
 
-#: tiny-cookie-consent.php:249
+#: lightweight-cookie-consent.php:249
 msgid "The bar is shown to every visitor who has not chosen yet. Analytics and marketing tools stay off until the visitor agrees."
 msgstr ""
 
-#: tiny-cookie-consent.php:250
+#: lightweight-cookie-consent.php:250
 msgid "Show the bar on the site"
 msgstr ""
 
-#: tiny-cookie-consent.php:254
+#: lightweight-cookie-consent.php:254
 msgid "Texts"
 msgstr ""
 
-#: tiny-cookie-consent.php:257
+#: lightweight-cookie-consent.php:257
 msgid "Heading"
 msgstr ""
 
-#: tiny-cookie-consent.php:258
+#: lightweight-cookie-consent.php:258
 msgid "Text"
 msgstr ""
 
-#: tiny-cookie-consent.php:260
+#: lightweight-cookie-consent.php:260
 msgid "Privacy policy page"
 msgstr ""
 
-#: tiny-cookie-consent.php:266
+#: lightweight-cookie-consent.php:266
 msgid "— no link —"
 msgstr ""
 
-#: tiny-cookie-consent.php:270
+#: lightweight-cookie-consent.php:270
 msgid "A link to this page is added after the text."
 msgstr ""
 
-#: tiny-cookie-consent.php:273
+#: lightweight-cookie-consent.php:273
 msgid "Link text"
 msgstr ""
 
-#: tiny-cookie-consent.php:274
+#: lightweight-cookie-consent.php:274
 msgid "Button: accept"
 msgstr ""
 
-#: tiny-cookie-consent.php:275
+#: lightweight-cookie-consent.php:275
 msgid "Button: reject"
 msgstr ""
 
-#: tiny-cookie-consent.php:276
+#: lightweight-cookie-consent.php:276
 msgid "Button: settings"
 msgstr ""
 
-#: tiny-cookie-consent.php:277
+#: lightweight-cookie-consent.php:277
 msgid "Button: save choice"
 msgstr ""
 
-#: tiny-cookie-consent.php:278
+#: lightweight-cookie-consent.php:278
 msgid "Necessary cookies"
 msgstr ""
 
-#: tiny-cookie-consent.php:279
+#: lightweight-cookie-consent.php:279
 msgid "Analytics cookies"
 msgstr ""
 
-#: tiny-cookie-consent.php:280
+#: lightweight-cookie-consent.php:280
 msgid "Marketing cookies"
 msgstr ""
 
-#: tiny-cookie-consent.php:283
+#: lightweight-cookie-consent.php:283
 msgid "Appearance and behaviour"
 msgstr ""
 
-#: tiny-cookie-consent.php:286
+#: lightweight-cookie-consent.php:286
 msgid "Button colour"
 msgstr ""
 
-#: tiny-cookie-consent.php:287
+#: lightweight-cookie-consent.php:287
 msgid "Button text colour"
 msgstr ""
 
-#: tiny-cookie-consent.php:288
+#: lightweight-cookie-consent.php:288
 msgid "Ask again after (days)"
 msgstr ""
 
-#: tiny-cookie-consent.php:288
+#: lightweight-cookie-consent.php:288
 msgid "How long the visitor’s choice is remembered."
 msgstr ""
 
-#: tiny-cookie-consent.php:290
+#: lightweight-cookie-consent.php:290
 msgid "Cookie button"
 msgstr ""
 
-#: tiny-cookie-consent.php:292
+#: lightweight-cookie-consent.php:292
 msgid "Show a small round button in the bottom left corner so visitors can change their choice"
 msgstr ""
 
-#: tiny-cookie-consent.php:293
+#: lightweight-cookie-consent.php:293
 msgid "Any link pointing to #cookie-settings (e.g. in the footer menu) opens the settings as well."
 msgstr ""
 
-#: tiny-cookie-consent.php:299
+#: lightweight-cookie-consent.php:299
 msgid "For developers"
 msgstr ""
 
-#: tiny-cookie-consent.php:300
+#: lightweight-cookie-consent.php:300
 msgid "Google Consent Mode v2 (gtag and Google Tag Manager), Meta Pixel and the WP Consent API are handled automatically. The current choice is in window.leanccConsent, every change fires the “leancc:consent” DOM event and the “leancc_consent_update” dataLayer event. Other scripts can be held back like this:"
 msgstr ""
