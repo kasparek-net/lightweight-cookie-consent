@@ -2,7 +2,8 @@
 /**
  * Plugin Name: Lean Cookie Consent
  * Description: Lightweight cookie consent bar with Google Consent Mode v2, Meta Pixel consent and WP Consent API support. No external requests, works with page caching.
- * Version: 1.0.0
+ * Version: 1.0.1
+ * Update URI: false
  * Author: Jakub Kašpárek
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -16,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'LEANCC_VERSION', '1.0.0' );
+define( 'LEANCC_VERSION', '1.0.1' );
 define( 'LEANCC_COOKIE', 'leancc' );
 
 add_action( 'init', function () {

@@ -1,0 +1,55 @@
+// Smoke test for a live site where scripts may be delayed until the first interaction.
+// Usage: PW=/path/to/node_modules/playwright node tests/live.mjs https://example.com/
+import { createRequire } from 'module';
+const { chromium } = createRequire(import.meta.url)(process.env.PW || 'playwright');
+const base = process.argv[2];
+const shots = new URL('../.nahledy/', import.meta.url).pathname;
+let fail = 0;
+const ok = (name, cond, extra = '') => { console.log((cond ? 'PASS ' : 'FAIL ') + name + (cond ? '' : ' ' + extra)); if (!cond) fail++; };
+const last = (page, type) => page.evaluate((t) => { const r = [...window.dataLayer].filter((a) => a[0] === 'consent' && a[1] === t).map((a) => a[2]); return r[r.length - 1] || null; }, type);
+const browser = await chromium.launch();
+for (const vp of [{ name: 'desktop', width: 1440, height: 900, dpr: 2 }, { name: 'mobile', width: 390, height: 844, dpr: 3 }]) {
+	const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: vp.dpr, isMobile: vp.name === 'mobile', hasTouch: vp.name === 'mobile', userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36' });
+	const page = await ctx.newPage();
+	const hits = [];
+	page.on('request', (r) => { const u = r.url(); if (/facebook\.com\/tr|google-analytics\.com\/g\/collect|analytics\.google\.com\/g\/collect|cookie-script|googleadservices|doubleclick/.test(u)) hits.push(u); });
+	const n = vp.name + ': ';
+	await page.goto(base, { waitUntil: 'domcontentloaded' });
+	await page.mouse.move(200, 200); await page.mouse.wheel(0, 300); await page.keyboard.press('Shift');
+	await page.waitForSelector('#leancc', { state: 'visible', timeout: 25000 });
+	await page.waitForTimeout(4000);
+	ok(n + 'bar visible', await page.isVisible('#leancc'));
+	ok(n + 'old Cookie-Script not loaded', !hits.some((u) => /cookie-script/.test(u)) && !(await page.$('#cookiescript_injected, #cookiescript_badge')));
+	const order = await page.evaluate(() => { const d = [...window.dataLayer]; return [d.findIndex((a) => a[0] === 'consent' && a[1] === 'default'), d.findIndex((a) => a.event === 'gtm.js')]; });
+	ok(n + 'consent default precedes GTM start', order[0] > -1 && (order[1] === -1 || order[0] < order[1]), JSON.stringify(order));
+	const d = await last(page, 'default');
+	ok(n + 'default denied', d && d.ad_storage === 'denied' && d.analytics_storage === 'denied', JSON.stringify(d));
+	ok(n + 'no Meta Pixel hit before consent', !hits.some((u) => /facebook\.com\/tr/.test(u)), hits.join('\n'));
+	const gcs = hits.filter((u) => /g\/collect/.test(u)).map((u) => new URL(u).searchParams.get('gcs'));
+	ok(n + 'Google hits before consent are cookieless (G100) or absent', gcs.every((g) => g === 'G100'), JSON.stringify(gcs));
+	const ck = (await ctx.cookies()).map((c) => c.name);
+	ok(n + 'no tracker cookies before consent', !ck.some((c) => /^(_ga|_fbp|_gcl)/.test(c)), ck.join(','));
+	ok(n + 'accept button clickable', await page.evaluate(() => { const b = document.getElementById('leancc-accept'), r = b.getBoundingClientRect(); return document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) === b; }));
+	ok(n + 'bar fits viewport', await page.evaluate(() => { const r = document.getElementById('leancc').getBoundingClientRect(); return r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight; }));
+	await page.screenshot({ path: shots + 'live-' + vp.name + '-bar.png' });
+	await page.click('#leancc-settings');
+	await page.screenshot({ path: shots + 'live-' + vp.name + '-settings.png' });
+	await page.click('#leancc-reject');
+	await page.waitForTimeout(1500);
+	const u = await last(page, 'update');
+	ok(n + 'reject → denied update, bar gone', u && u.ad_storage === 'denied' && !(await page.isVisible('#leancc')) && (await page.isVisible('#leancc-fab')), JSON.stringify(u));
+	ok(n + 'still no Meta Pixel hit after reject', !hits.some((x) => /facebook\.com\/tr/.test(x)));
+	await page.screenshot({ path: shots + 'live-' + vp.name + '-after.png' });
+	await page.click('#leancc-fab');
+	await page.click('#leancc-accept');
+	await page.waitForTimeout(5000);
+	const g = await last(page, 'update');
+	ok(n + 'accept → granted update', g && g.ad_storage === 'granted' && g.analytics_storage === 'granted', JSON.stringify(g));
+	ok(n + 'Meta Pixel fires after consent', hits.some((x) => /facebook\.com\/tr/.test(x)));
+	const gcs2 = hits.filter((x) => /g\/collect/.test(x)).map((x) => new URL(x).searchParams.get('gcs'));
+	ok(n + 'Google hit with full consent (G111)', gcs2.includes('G111'), JSON.stringify(gcs2));
+	await ctx.close();
+}
+await browser.close();
+console.log(fail ? `\n${fail} FAILED` : '\nALL PASSED');
+process.exit(fail ? 1 : 0);
