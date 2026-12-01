@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ["7.4", "8.1", "8.3", "8.4"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+      - name: Lint
+        run: find . -name '*.php' -print0 | xargs -0 -n1 php -l
+
+  plugin-check:
+    name: Plugin Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build release folder (respects .distignore)
+        run: |
+          mkdir -p build/tiny-cookie-consent
+          rsync -a --exclude-from=<(sed 's#^/##' .distignore) ./ build/tiny-cookie-consent/
+      - uses: wordpress/plugin-check-action@v1
+        with:
+          build-dir: ./build/tiny-cookie-consent

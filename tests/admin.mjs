@@ -10,7 +10,7 @@ const browser = await chromium.launch();
 const page = await (await browser.newContext({ viewport: { width: 1440, height: 1200 }, deviceScaleFactor: 2 })).newPage();
 await page.goto(base + 'wp-login.php');
 await page.fill('#user_login', user); await page.fill('#user_pass', pass); await page.click('#wp-submit');
-const url = base + 'wp-admin/options-general.php?page=lean-cookie-consent';
+const url = base + 'wp-admin/options-general.php?page=tiny-cookie-consent';
 await page.goto(url);
 const texts = ['title', 'text', 'policy_label', 'accept', 'reject', 'settings', 'save', 'necessary_desc', 'analytics_desc', 'marketing_desc'];
 const before = {};

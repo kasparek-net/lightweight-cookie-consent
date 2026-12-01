@@ -1,0 +1,11 @@
+/.distignore
+/.git
+/.github
+/.gitignore
+/.wordpress-org
+/.DS_Store
+/README.md
+/tests
+/.nahledy
+.claude
+/languages/*.po
