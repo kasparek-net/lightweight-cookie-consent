@@ -1,0 +1,131 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Lean Cookie Consent 1.0.0\n"
+"Language: cs_CZ\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+
+msgid "We use cookies"
+msgstr "Používáme cookies"
+
+msgid "We always use the cookies necessary for the site to work. With your consent we also use analytics and marketing cookies (Google, Meta) to improve the site and show relevant ads."
+msgstr "Cookies nezbytné pro fungování webu používáme vždy. S vaším souhlasem také analytické a marketingové (Google, Meta), abychom mohli web zlepšovat a zobrazovat relevantní reklamu."
+
+msgid "Privacy policy"
+msgstr "Ochrana osobních údajů"
+
+msgid "Accept all"
+msgstr "Přijmout vše"
+
+msgid "Reject"
+msgstr "Odmítnout"
+
+msgid "Settings"
+msgstr "Nastavení"
+
+msgid "Save my choice"
+msgstr "Uložit volbu"
+
+msgid "Cart, login and security. Always on."
+msgstr "Košík, přihlášení a zabezpečení. Vždy zapnuté."
+
+msgid "Google Analytics – anonymous statistics on how the site is used."
+msgstr "Google Analytics – anonymní statistiky o tom, jak se web používá."
+
+msgid "Meta Pixel, Google Ads – measuring campaigns and relevant ads."
+msgstr "Meta Pixel, Google Ads – měření kampaní a relevantní reklama."
+
+msgid "Necessary"
+msgstr "Nezbytné"
+
+msgid "Analytics"
+msgstr "Analytické"
+
+msgid "Marketing"
+msgstr "Marketingové"
+
+msgid "Cookie settings"
+msgstr "Nastavení cookies"
+
+msgid "Cookie consent"
+msgstr "Cookie lišta"
+
+msgid "The bar is shown to every visitor who has not chosen yet. Analytics and marketing tools stay off until the visitor agrees."
+msgstr "Lišta se ukáže každému návštěvníkovi, který si ještě nevybral. Analytické a marketingové nástroje zůstávají vypnuté, dokud návštěvník nesouhlasí."
+
+msgid "Show the bar on the site"
+msgstr "Zobrazit lištu na webu"
+
+msgid "Texts"
+msgstr "Texty"
+
+msgid "Heading"
+msgstr "Nadpis"
+
+msgid "Text"
+msgstr "Text"
+
+msgid "Privacy policy page"
+msgstr "Stránka o ochraně osobních údajů"
+
+msgid "— no link —"
+msgstr "— bez odkazu —"
+
+msgid "A link to this page is added after the text."
+msgstr "Odkaz na tuto stránku se přidá za text."
+
+msgid "Link text"
+msgstr "Text odkazu"
+
+msgid "Button: accept"
+msgstr "Tlačítko: přijmout"
+
+msgid "Button: reject"
+msgstr "Tlačítko: odmítnout"
+
+msgid "Button: settings"
+msgstr "Tlačítko: nastavení"
+
+msgid "Button: save choice"
+msgstr "Tlačítko: uložit volbu"
+
+msgid "Necessary cookies"
+msgstr "Nezbytné cookies"
+
+msgid "Analytics cookies"
+msgstr "Analytické cookies"
+
+msgid "Marketing cookies"
+msgstr "Marketingové cookies"
+
+msgid "Appearance and behaviour"
+msgstr "Vzhled a chování"
+
+msgid "Button colour"
+msgstr "Barva tlačítek"
+
+msgid "Button text colour"
+msgstr "Barva textu tlačítek"
+
+msgid "Ask again after (days)"
+msgstr "Zeptat se znovu po (dnech)"
+
+msgid "How long the visitor’s choice is remembered."
+msgstr "Jak dlouho si web volbu návštěvníka pamatuje."
+
+msgid "Cookie button"
+msgstr "Tlačítko cookies"
+
+msgid "Show a small round button in the bottom left corner so visitors can change their choice"
+msgstr "Zobrazit vlevo dole malé kulaté tlačítko, kterým může návštěvník volbu změnit"
+
+msgid "Any link pointing to #cookie-settings (e.g. in the footer menu) opens the settings as well."
+msgstr "Nastavení otevře i jakýkoli odkaz mířící na #cookie-settings (např. v menu v patičce)."
+
+msgid "For developers"
+msgstr "Pro vývojáře"
+
+msgid "Google Consent Mode v2 (gtag and Google Tag Manager), Meta Pixel and the WP Consent API are handled automatically. The current choice is in window.leanccConsent, every change fires the “leancc:consent” DOM event and the “leancc_consent_update” dataLayer event. Other scripts can be held back like this:"
+msgstr "Google Consent Mode v2 (gtag i Google Tag Manager), Meta Pixel a WP Consent API se řeší automaticky. Aktuální volba je ve window.leanccConsent, každá změna vyvolá DOM událost „leancc:consent“ a dataLayer událost „leancc_consent_update“. Ostatní skripty lze pozdržet takto:"

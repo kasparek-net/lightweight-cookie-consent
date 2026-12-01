@@ -1,0 +1,45 @@
+// Saves a control value into every settings field and checks it reaches the front end, then restores defaults.
+// Usage: PW=/path/to/node_modules/playwright node tests/admin.mjs [baseUrl] [user] [pass]
+import { createRequire } from 'module';
+const { chromium } = createRequire(import.meta.url)(process.env.PW || 'playwright');
+const [base = 'http://localhost:8080/', user = 'admin', pass = 'admin'] = process.argv.slice(2);
+const shots = new URL('../.nahledy/', import.meta.url).pathname;
+let fail = 0;
+const ok = (name, cond, extra = '') => { console.log((cond ? 'PASS ' : 'FAIL ') + name + (cond ? '' : ' ' + extra)); if (!cond) fail++; };
+const browser = await chromium.launch();
+const page = await (await browser.newContext({ viewport: { width: 1440, height: 1200 }, deviceScaleFactor: 2 })).newPage();
+await page.goto(base + 'wp-login.php');
+await page.fill('#user_login', user); await page.fill('#user_pass', pass); await page.click('#wp-submit');
+const url = base + 'wp-admin/options-general.php?page=lean-cookie-consent';
+await page.goto(url);
+const texts = ['title', 'text', 'policy_label', 'accept', 'reject', 'settings', 'save', 'necessary_desc', 'analytics_desc', 'marketing_desc'];
+const before = {};
+for (const k of texts) before[k] = await page.inputValue('#leancc_' + k);
+ok('every text field is prefilled with the current value', texts.every((k) => before[k].length > 0), JSON.stringify(before));
+await page.screenshot({ path: shots + 'admin.png', fullPage: true });
+for (const k of texts) await page.fill('#leancc_' + k, 'CTRL-' + k);
+await page.fill('#leancc_color', '#aa0055'); await page.fill('#leancc_color_text', '#ffee00'); await page.fill('#leancc_days', '30');
+const policyBefore = await page.inputValue('#leancc_policy_page');
+await page.selectOption('#leancc_policy_page', { index: 1 });
+await page.uncheck('input[type=checkbox][name="leancc_settings[reopen]"]');
+await page.click('#submit');
+const anon = await (await browser.newContext()).newPage();
+await anon.goto(base + '?nocache=' + Date.now());
+const html = await anon.content();
+for (const k of texts) ok('front shows control value: ' + k, html.includes('CTRL-' + k));
+ok('front uses control colours', html.includes('--lc:#aa0055') && html.includes('--lct:#ffee00'));
+ok('front uses control lifetime', html.includes('DAYS=30'));
+ok('cookie button switched off', !html.includes('id="leancc-fab"'));
+// restore
+await page.goto(url);
+for (const k of texts) await page.fill('#leancc_' + k, before[k]);
+await page.fill('#leancc_color', '#1a1a1a'); await page.fill('#leancc_color_text', '#ffffff'); await page.fill('#leancc_days', '180');
+await page.selectOption('#leancc_policy_page', policyBefore);
+await page.check('input[type=checkbox][name="leancc_settings[reopen]"]');
+await page.click('#submit');
+await anon.goto(base + '?nocache=' + Date.now());
+const html2 = await anon.content();
+ok('defaults restored', !html2.includes('CTRL-') && html2.includes('--lc:#1a1a1a') && html2.includes('id="leancc-fab"'));
+await browser.close();
+console.log(fail ? `\n${fail} FAILED` : '\nALL PASSED');
+process.exit(fail ? 1 : 0);
