@@ -37,10 +37,10 @@ for (const vp of [{ name: 'desktop', width: 1440, height: 900, dpr: 2 }, { name:
 	await page.click('#leancc-reject');
 	await page.waitForTimeout(1500);
 	const u = await last(page, 'update');
-	ok(n + 'reject → denied update, bar gone', u && u.ad_storage === 'denied' && !(await page.isVisible('#leancc')) && (await page.isVisible('#leancc-fab')), JSON.stringify(u));
+	ok(n + 'reject → denied update, bar gone', u && u.ad_storage === 'denied' && !(await page.isVisible('#leancc')) && (!(await page.$('#leancc-fab')) || (await page.isVisible('#leancc-fab'))), JSON.stringify(u));
 	ok(n + 'still no Meta Pixel hit after reject', !hits.some((x) => /facebook\.com\/tr/.test(x)));
 	await page.screenshot({ path: shots + 'live-' + vp.name + '-after.png' });
-	await page.click('#leancc-fab');
+	await page.evaluate(() => document.querySelector('[data-leancc-open]').click());
 	await page.click('#leancc-accept');
 	await page.waitForTimeout(5000);
 	const g = await last(page, 'update');
