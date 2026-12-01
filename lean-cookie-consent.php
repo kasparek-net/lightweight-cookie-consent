@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Lean Cookie Consent
  * Description: Lightweight cookie consent bar with Google Consent Mode v2, Meta Pixel consent and WP Consent API support. No external requests, works with page caching.
- * Version: 1.0.1
+ * Version: 1.0.2
  * Update URI: false
  * Author: Jakub Kašpárek
  * License: GPLv2 or later
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'LEANCC_VERSION', '1.0.1' );
+define( 'LEANCC_VERSION', '1.0.2' );
 define( 'LEANCC_COOKIE', 'leancc' );
 
 add_action( 'init', function () {
@@ -94,12 +94,13 @@ function leancc_render() {
 	?>
 <style id="leancc-css">
 .leancc,.leancc *{box-sizing:border-box}
-.leancc{--lc:<?php echo esc_html( $s['color'] ); ?>;--lct:<?php echo esc_html( $s['color_text'] ); ?>;position:fixed;left:16px;right:16px;bottom:16px;z-index:999999;max-width:880px;max-height:calc(100vh - 32px);overflow:auto;margin:0 auto;padding:22px 24px;background:#fff;color:#1a1a1a;border:1px solid #ddd;border-radius:14px;box-shadow:0 8px 40px rgba(0,0,0,.2);font-size:14px;line-height:1.55;text-align:left}
+.leancc,.leancc-fab{--lc:<?php echo esc_html( $s['color'] ); ?>;--lct:<?php echo esc_html( $s['color_text'] ); ?>;--lcbg:#fff;--lcfg:#1a1a1a;--lcline:#ddd}
+.leancc{position:fixed;left:16px;right:16px;bottom:16px;z-index:999999;max-width:880px;max-height:calc(100vh - 32px);overflow:auto;margin:0 auto;padding:22px 24px;background:var(--lcbg);color:var(--lcfg);border:1px solid var(--lcline);border-radius:14px;box-shadow:0 8px 40px rgba(0,0,0,.2);font-size:14px;line-height:1.55;text-align:left}
 .leancc[hidden],.leancc-fab[hidden],.leancc [hidden]{display:none!important}
-.leancc__title{margin:0 0 6px;font-size:17px;font-weight:700;color:#1a1a1a}
-.leancc__text{margin:0 0 16px;color:#1a1a1a}
+.leancc__title{margin:0 0 6px;font-size:17px;font-weight:700;color:var(--lcfg)}
+.leancc__text{margin:0 0 16px;color:var(--lcfg)}
 .leancc__text a{color:inherit;text-decoration:underline}
-.leancc__cats{margin:0 0 16px;padding-top:12px;border-top:1px solid #e5e5e5}
+.leancc__cats{margin:0 0 16px;padding-top:12px;border-top:1px solid var(--lcline)}
 .leancc__cat{display:flex;gap:10px;align-items:flex-start;margin:0;padding:7px 0;font-weight:400;cursor:pointer}
 .leancc__cat input{flex:none;width:18px;height:18px;margin:2px 0 0;accent-color:var(--lc)}
 .leancc__cat b{display:block;font-weight:700}
@@ -107,9 +108,9 @@ function leancc_render() {
 .leancc__btn{min-height:44px;margin:0;padding:10px 22px;border:2px solid var(--lc);border-radius:8px;background:var(--lc);color:var(--lct);font:inherit;font-weight:700;line-height:1.2;letter-spacing:0;text-transform:none;cursor:pointer;box-shadow:none}
 .leancc__btn:hover,.leancc__btn:focus-visible{opacity:.85}
 .leancc__btn:focus-visible,.leancc-fab:focus-visible{outline:2px solid var(--lc);outline-offset:2px}
-.leancc__btn--ghost{background:#fff;color:#1a1a1a}
-.leancc__btn--link{min-height:44px;padding:10px 6px;border-color:transparent;background:none;color:#1a1a1a;font-weight:400;text-decoration:underline}
-.leancc-fab{position:fixed;left:12px;bottom:12px;z-index:999998;display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0;padding:0;border:1px solid #ddd;border-radius:50%;background:#fff;color:#1a1a1a;box-shadow:0 4px 16px rgba(0,0,0,.15);cursor:pointer}
+.leancc__btn--ghost{background:var(--lcbg);color:var(--lcfg)}
+.leancc__btn--link{min-height:44px;padding:10px 6px;border-color:transparent;background:none;color:var(--lcfg);font-weight:400;text-decoration:underline}
+.leancc-fab{position:fixed;left:12px;bottom:12px;z-index:999998;display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0;padding:0;border:1px solid var(--lcline);border-radius:50%;background:var(--lcbg);color:var(--lcfg);box-shadow:0 4px 16px rgba(0,0,0,.15);cursor:pointer}
 .leancc-fab svg{width:22px;height:22px}
 @media(max-width:600px){.leancc{left:8px;right:8px;bottom:8px;max-height:calc(100vh - 16px);padding:18px 16px}.leancc__actions{flex-direction:column;align-items:stretch}.leancc__btn{width:100%}}
 @media print{.leancc,.leancc-fab{display:none!important}}
