@@ -33,13 +33,13 @@ ok('cookie button switched off', !html.includes('id="leancc-fab"'));
 // restore
 await page.goto(url);
 for (const k of texts) await page.fill('#leancc_' + k, before[k]);
-await page.fill('#leancc_color', '#1a1a1a'); await page.fill('#leancc_color_text', '#ffffff'); await page.fill('#leancc_days', '180');
+await page.fill('#leancc_color', '#8a5a2b'); await page.fill('#leancc_color_text', '#ffffff'); await page.fill('#leancc_days', '180');
 await page.selectOption('#leancc_policy_page', policyBefore);
 await page.check('input[type=checkbox][name="leancc_settings[reopen]"]');
 await page.click('#submit');
 await anon.goto(base + '?nocache=' + Date.now());
 const html2 = await anon.content();
-ok('defaults restored', !html2.includes('CTRL-') && html2.includes('--lc:#1a1a1a') && html2.includes('id="leancc-fab"'));
+ok('defaults restored', !html2.includes('CTRL-') && html2.includes('--lc:#8a5a2b') && html2.includes('id="leancc-fab"'));
 await browser.close();
 console.log(fail ? `\n${fail} FAILED` : '\nALL PASSED');
 process.exit(fail ? 1 : 0);

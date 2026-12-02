@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Lightweight Cookie Consent
  * Description: Lightweight cookie consent bar with Google Consent Mode v2, Meta Pixel consent and WP Consent API support. No external requests, works with page caching.
- * Version: 1.1.0
+ * Version: 1.1.1
  * Author: Jakub Kašpárek
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'LEANCC_VERSION', '1.1.0' );
+define( 'LEANCC_VERSION', '1.1.1' );
 define( 'LEANCC_COOKIE', 'leancc' );
 
 // Bundled translations work right away; language packs from WordPress.org take over when they exist.
@@ -47,7 +47,7 @@ function leancc_defaults() {
 		'necessary_desc' => __( 'Cart, login and security. Always on.', 'lightweight-cookie-consent' ),
 		'analytics_desc' => __( 'Google Analytics – anonymous statistics on how the site is used.', 'lightweight-cookie-consent' ),
 		'marketing_desc' => __( 'Meta Pixel, Google Ads – measuring campaigns and relevant ads.', 'lightweight-cookie-consent' ),
-		'color'          => '#1a1a1a',
+		'color'          => '#8a5a2b',
 		'color_text'     => '#ffffff',
 		'days'           => 180,
 		'reopen'         => 1,
@@ -67,7 +67,7 @@ function leancc_sanitize( $in ) {
 	}
 	$out['text']        = isset( $in['text'] ) ? wp_kses( $in['text'], array( 'a' => array( 'href' => array() ), 'strong' => array(), 'em' => array(), 'br' => array() ) ) : '';
 	$out['policy_page'] = isset( $in['policy_page'] ) ? absint( $in['policy_page'] ) : 0;
-	$out['color']       = sanitize_hex_color( $in['color'] ?? '' ) ?: '#1a1a1a';
+	$out['color']       = sanitize_hex_color( $in['color'] ?? '' ) ?: '#8a5a2b';
 	$out['color_text']  = sanitize_hex_color( $in['color_text'] ?? '' ) ?: '#ffffff';
 	$out['days']        = min( 365, max( 1, absint( $in['days'] ?? 180 ) ) );
 	$out['reopen']      = empty( $in['reopen'] ) ? 0 : 1;

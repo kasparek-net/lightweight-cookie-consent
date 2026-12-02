@@ -4,7 +4,7 @@ Tags: cookie consent, consent mode, gdpr, cookie banner, cookies
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -77,6 +77,9 @@ Plugins that delay JavaScript until the first interaction also delay the bar. Ex
 4. Settings → Cookie consent: every text, the colours and the behaviour.
 
 == Changelog ==
+
+= 1.1.1 =
+* The default button colour is now a warm brown. Sites with saved settings keep their colour.
 
 = 1.1.0 =
 * Renamed to Lightweight Cookie Consent.
