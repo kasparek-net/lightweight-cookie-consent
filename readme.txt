@@ -69,6 +69,13 @@ Add a custom link pointing to `#cookie-settings` to any menu, or give any elemen
 
 Plugins that delay JavaScript until the first interaction also delay the bar. Exclude the scripts with the IDs `leancc-default` and `leancc-js` from the delay.
 
+== Screenshots ==
+
+1. The cookie bar on the front end.
+2. The settings panel with the three categories.
+3. The bar on a phone.
+4. Settings → Cookie consent: every text, the colours and the behaviour.
+
 == Changelog ==
 
 = 1.1.0 =
