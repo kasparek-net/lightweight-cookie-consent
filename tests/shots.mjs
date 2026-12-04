@@ -11,7 +11,7 @@ const wp = (...args) => execFileSync(WP, args, { encoding: 'utf8', stdio: ['igno
 const before = { lang: wp('option', 'get', 'WPLANG'), name: wp('option', 'get', 'blogname') };
 wp('option', 'update', 'WPLANG', '');
 wp('option', 'update', 'blogname', 'Example Store');
-wp('plugin', 'activate', 'lightweight-cookie-consent');
+wp('plugin', 'activate', 'nibbly-cookie-consent');
 try { wp('option', 'delete', 'leancc_settings'); } catch (e) {}
 
 // The test site's demo content is Czech; swap the visible demo texts so the shots read as English.
@@ -55,7 +55,7 @@ try {
 	await page.fill('#user_pass', 'admin');
 	await page.click('#wp-submit');
 	await page.waitForURL(/wp-admin/);
-	await page.goto(B + '/wp-admin/options-general.php?page=lightweight-cookie-consent');
+	await page.goto(B + '/wp-admin/options-general.php?page=nibbly-cookie-consent');
 	await page.addStyleTag({ content: '.update-nag, .notice, #wpfooter { display: none !important; }' });
 	await page.locator('#wpbody-content').screenshot({ path: `${OUT}/screenshot-4.png` });
 	console.log('ok');
@@ -63,5 +63,5 @@ try {
 	await browser.close();
 	wp('option', 'update', 'WPLANG', before.lang);
 	wp('option', 'update', 'blogname', before.name);
-	wp('plugin', 'deactivate', 'lightweight-cookie-consent');
+	wp('plugin', 'deactivate', 'nibbly-cookie-consent');
 }

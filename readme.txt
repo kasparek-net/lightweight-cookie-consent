@@ -1,10 +1,10 @@
-=== Lightweight Cookie Consent ===
+=== Nibbly Cookie Consent ===
 Contributors: jakubkasparek
 Tags: cookie consent, consent mode, gdpr, cookie banner, cookies
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ A lightweight cookie consent bar with Google Consent Mode v2, Meta Pixel consent
 
 == Description ==
 
-Lightweight Cookie Consent shows a cookie bar to every visitor who has not chosen yet and keeps analytics and marketing tools switched off until the visitor agrees. It is one small inline script and one small inline style: no external requests, no library, no database writes on the front end.
+Nibbly Cookie Consent shows a cookie bar to every visitor who has not chosen yet and keeps analytics and marketing tools switched off until the visitor agrees. It is one small inline script and one small inline style: no external requests, no library, no database writes on the front end.
 
 The visitor's choice is read in the browser, never in PHP, so the HTML is the same for everyone and the plugin is safe with any page cache.
 
@@ -78,11 +78,14 @@ Plugins that delay JavaScript until the first interaction also delay the bar. Ex
 
 == Changelog ==
 
+= 1.2.0 =
+* Renamed to Nibbly Cookie Consent. Settings and saved choices are kept.
+* Translations now come from WordPress.org language packs.
+
 = 1.1.1 =
 * The default button colour is now a warm brown. Sites with saved settings keep their colour.
 
 = 1.1.0 =
-* Renamed to Lightweight Cookie Consent.
 * Scripts and styles are printed with the WordPress script and style API.
 
 = 1.0.2 =

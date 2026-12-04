@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Lightweight Cookie Consent 1.1.1\n"
+"Project-Id-Version: Nibbly Cookie Consent 1.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/lean-cookie-consent\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -12,185 +12,185 @@ msgstr ""
 "POT-Creation-Date: 2026-12-01T18:45:44+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
-"X-Domain: lightweight-cookie-consent\n"
+"X-Domain: nibbly-cookie-consent\n"
 
 #. Plugin Name of the plugin
-#: lightweight-cookie-consent.php
-msgid "Lightweight Cookie Consent"
+#: nibbly-cookie-consent.php
+msgid "Nibbly Cookie Consent"
 msgstr ""
 
 #. Description of the plugin
-#: lightweight-cookie-consent.php
+#: nibbly-cookie-consent.php
 msgid "Lightweight cookie consent bar with Google Consent Mode v2, Meta Pixel consent and WP Consent API support. No external requests, works with page caching."
 msgstr ""
 
 #. Author of the plugin
-#: lightweight-cookie-consent.php
+#: nibbly-cookie-consent.php
 msgid "Jakub Kašpárek"
 msgstr ""
 
-#: lightweight-cookie-consent.php:39
+#: nibbly-cookie-consent.php:39
 msgid "We use cookies"
 msgstr ""
 
-#: lightweight-cookie-consent.php:40
+#: nibbly-cookie-consent.php:40
 msgid "We always use the cookies necessary for the site to work. With your consent we also use analytics and marketing cookies (Google, Meta) to improve the site and show relevant ads."
 msgstr ""
 
-#: lightweight-cookie-consent.php:42
+#: nibbly-cookie-consent.php:42
 msgid "Privacy policy"
 msgstr ""
 
-#: lightweight-cookie-consent.php:43
+#: nibbly-cookie-consent.php:43
 msgid "Accept all"
 msgstr ""
 
-#: lightweight-cookie-consent.php:44
+#: nibbly-cookie-consent.php:44
 msgid "Reject"
 msgstr ""
 
-#: lightweight-cookie-consent.php:45
-#: lightweight-cookie-consent.php:222
+#: nibbly-cookie-consent.php:45
+#: nibbly-cookie-consent.php:222
 msgid "Settings"
 msgstr ""
 
-#: lightweight-cookie-consent.php:46
+#: nibbly-cookie-consent.php:46
 msgid "Save my choice"
 msgstr ""
 
-#: lightweight-cookie-consent.php:47
+#: nibbly-cookie-consent.php:47
 msgid "Cart, login and security. Always on."
 msgstr ""
 
-#: lightweight-cookie-consent.php:48
+#: nibbly-cookie-consent.php:48
 msgid "Google Analytics – anonymous statistics on how the site is used."
 msgstr ""
 
-#: lightweight-cookie-consent.php:49
+#: nibbly-cookie-consent.php:49
 msgid "Meta Pixel, Google Ads – measuring campaigns and relevant ads."
 msgstr ""
 
-#: lightweight-cookie-consent.php:136
+#: nibbly-cookie-consent.php:136
 msgid "Necessary"
 msgstr ""
 
-#: lightweight-cookie-consent.php:137
+#: nibbly-cookie-consent.php:137
 msgid "Analytics"
 msgstr ""
 
-#: lightweight-cookie-consent.php:138
+#: nibbly-cookie-consent.php:138
 msgid "Marketing"
 msgstr ""
 
-#: lightweight-cookie-consent.php:149
+#: nibbly-cookie-consent.php:149
 msgid "Cookie settings"
 msgstr ""
 
-#: lightweight-cookie-consent.php:214
-#: lightweight-cookie-consent.php:247
+#: nibbly-cookie-consent.php:214
+#: nibbly-cookie-consent.php:247
 msgid "Cookie consent"
 msgstr ""
 
-#: lightweight-cookie-consent.php:249
+#: nibbly-cookie-consent.php:249
 msgid "The bar is shown to every visitor who has not chosen yet. Analytics and marketing tools stay off until the visitor agrees."
 msgstr ""
 
-#: lightweight-cookie-consent.php:250
+#: nibbly-cookie-consent.php:250
 msgid "Show the bar on the site"
 msgstr ""
 
-#: lightweight-cookie-consent.php:254
+#: nibbly-cookie-consent.php:254
 msgid "Texts"
 msgstr ""
 
-#: lightweight-cookie-consent.php:257
+#: nibbly-cookie-consent.php:257
 msgid "Heading"
 msgstr ""
 
-#: lightweight-cookie-consent.php:258
+#: nibbly-cookie-consent.php:258
 msgid "Text"
 msgstr ""
 
-#: lightweight-cookie-consent.php:260
+#: nibbly-cookie-consent.php:260
 msgid "Privacy policy page"
 msgstr ""
 
-#: lightweight-cookie-consent.php:266
+#: nibbly-cookie-consent.php:266
 msgid "— no link —"
 msgstr ""
 
-#: lightweight-cookie-consent.php:270
+#: nibbly-cookie-consent.php:270
 msgid "A link to this page is added after the text."
 msgstr ""
 
-#: lightweight-cookie-consent.php:273
+#: nibbly-cookie-consent.php:273
 msgid "Link text"
 msgstr ""
 
-#: lightweight-cookie-consent.php:274
+#: nibbly-cookie-consent.php:274
 msgid "Button: accept"
 msgstr ""
 
-#: lightweight-cookie-consent.php:275
+#: nibbly-cookie-consent.php:275
 msgid "Button: reject"
 msgstr ""
 
-#: lightweight-cookie-consent.php:276
+#: nibbly-cookie-consent.php:276
 msgid "Button: settings"
 msgstr ""
 
-#: lightweight-cookie-consent.php:277
+#: nibbly-cookie-consent.php:277
 msgid "Button: save choice"
 msgstr ""
 
-#: lightweight-cookie-consent.php:278
+#: nibbly-cookie-consent.php:278
 msgid "Necessary cookies"
 msgstr ""
 
-#: lightweight-cookie-consent.php:279
+#: nibbly-cookie-consent.php:279
 msgid "Analytics cookies"
 msgstr ""
 
-#: lightweight-cookie-consent.php:280
+#: nibbly-cookie-consent.php:280
 msgid "Marketing cookies"
 msgstr ""
 
-#: lightweight-cookie-consent.php:283
+#: nibbly-cookie-consent.php:283
 msgid "Appearance and behaviour"
 msgstr ""
 
-#: lightweight-cookie-consent.php:286
+#: nibbly-cookie-consent.php:286
 msgid "Button colour"
 msgstr ""
 
-#: lightweight-cookie-consent.php:287
+#: nibbly-cookie-consent.php:287
 msgid "Button text colour"
 msgstr ""
 
-#: lightweight-cookie-consent.php:288
+#: nibbly-cookie-consent.php:288
 msgid "Ask again after (days)"
 msgstr ""
 
-#: lightweight-cookie-consent.php:288
+#: nibbly-cookie-consent.php:288
 msgid "How long the visitor’s choice is remembered."
 msgstr ""
 
-#: lightweight-cookie-consent.php:290
+#: nibbly-cookie-consent.php:290
 msgid "Cookie button"
 msgstr ""
 
-#: lightweight-cookie-consent.php:292
+#: nibbly-cookie-consent.php:292
 msgid "Show a small round button in the bottom left corner so visitors can change their choice"
 msgstr ""
 
-#: lightweight-cookie-consent.php:293
+#: nibbly-cookie-consent.php:293
 msgid "Any link pointing to #cookie-settings (e.g. in the footer menu) opens the settings as well."
 msgstr ""
 
-#: lightweight-cookie-consent.php:299
+#: nibbly-cookie-consent.php:299
 msgid "For developers"
 msgstr ""
 
-#: lightweight-cookie-consent.php:300
+#: nibbly-cookie-consent.php:300
 msgid "Google Consent Mode v2 (gtag and Google Tag Manager), Meta Pixel and the WP Consent API are handled automatically. The current choice is in window.leanccConsent, every change fires the “leancc:consent” DOM event and the “leancc_consent_update” dataLayer event. Other scripts can be held back like this:"
 msgstr ""
